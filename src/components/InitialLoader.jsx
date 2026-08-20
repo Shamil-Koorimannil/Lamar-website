@@ -7,7 +7,7 @@ const InitialLoader = ({ onComplete }) => {
   const bgRef = useRef(null);
   const containerRef = useRef(null);
   
-  const phrases = ["Harvesting fresh cane", "Crushing for purity", "Infusing flavors", "Ready to serve"];
+  const phrases = ["Curating luxury materials", "Sourcing from global brands", "Coordinating interior layouts", "Welcome to Lamar Home Gallery"];
   const [phrase, setPhrase] = useState(phrases[0]);
 
   useEffect(() => {

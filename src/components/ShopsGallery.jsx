@@ -1,56 +1,42 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import ashokapuramImg from '../assets/Shops/Ashokapuram.webp';
-import calicutBeachImg from '../assets/Shops/Calicut beach.webp';
-import malappuramImg from '../assets/Shops/Malappuram.webp';
-import payyambalamImg from '../assets/Shops/Payyambalam kannur.webp';
-import perinthalmannaImg from '../assets/Shops/Perinthalmanna.webp';
+import lamarSetup1 from '../assets/products/Lamar img 1.png';
+import lamarSetup2 from '../assets/products/Lamar img 2.png';
+import kitchenSetup from '../assets/products/Kitchen.png';
+import showerSetup from '../assets/products/Shower 1.png';
 
 const shops = [
   {
-    id: 'perinthalmanna',
-    city: 'Perinthalmanna',
-    name: 'Bypass Road Outlet',
-    address: 'Near Bismi Hypermart, Ooty-Calicut Bypass Road, Kerala 679322',
-    link: 'https://share.google/9n64I35JbqKwwgg7f',
-    image: perinthalmannaImg,
-    tagline: 'Our signature bypass destination for travelers and locals alike.'
+    id: 'setup1',
+    city: 'Porcelain & Slabs',
+    name: 'Premium Living Setup',
+    address: 'Highlighting our large-format porcelain slabs and polished floor layouts.',
+    image: lamarSetup1,
+    tagline: 'Experience grandeur with seamless wall cladding and floor styling.'
   },
   {
-    id: 'ashokapuram',
-    city: 'Kozhikode',
-    name: 'Ashokapuram Outlet',
-    address: 'Ashokapuram, Kozhikode, Kerala 673001',
-    link: 'https://share.google/4bXH2gbr0Pes5CXbm',
-    image: ashokapuramImg,
-    tagline: 'A modern, vibrant corner in Kozhikode serving fresh cane juice daily.'
+    id: 'setup2',
+    city: 'Sanitary & Tiles',
+    name: 'Luxury Dining Concept',
+    address: 'Coordinated marble-finish vitrified tiles paired with modern decor.',
+    image: lamarSetup2,
+    tagline: 'Sophistication meets durability in high-traffic family zones.'
   },
   {
-    id: 'calicut-beach',
-    city: 'Kozhikode',
-    name: 'Calicut Beach Outlet',
-    address: 'Calicut Beach, Kozhikode, Kerala 673032',
-    link: 'https://share.google/F7uPuFEWIhvBIAAvR',
-    image: calicutBeachImg,
-    tagline: 'Vibe by the sea with our freshly crushed, cooling sugarcane refreshments.'
+    id: 'kitchen',
+    city: 'Countertops & Sinks',
+    name: 'Designer Kitchen Area',
+    address: 'Heat-resistant, scratch-proof porcelain countertops and premium fixtures.',
+    image: kitchenSetup,
+    tagline: 'Modern, high-utility setups designed for passionate home chefs.'
   },
   {
-    id: 'malappuram',
-    city: 'Malappuram',
-    name: 'Kizhakkethala Outlet',
-    address: 'Kizhakkethala, Malappuram, Kerala 676503',
-    image: malappuramImg,
-    link: 'https://share.google/1ntRvRHc5XVtlGaRt',
-    tagline: 'Your quick energy stop right in the heart of Malappuram.'
-  },
-  {
-    id: 'payyambalam',
-    city: 'Kannur',
-    name: 'Payyambalam Outlet',
-    address: 'Payyambalam Beach Road, Kannur, Kerala 670001',
-    link: 'https://maps.app.goo.gl/kX7m7X3t2F8Yd5m47',
-    image: payyambalamImg,
-    tagline: 'Enjoy Kannur\'s scenic shorelines with a cup of pure natural energy.'
+    id: 'shower',
+    city: 'Wellness & Baths',
+    name: 'Wellness Showroom Zone',
+    address: 'Luxury shower heads, premium fixtures, and moisture-resistant tile layouts.',
+    image: showerSetup,
+    tagline: 'Create your private sanctuary with wellness-focused bath installations.'
   }
 ];
 
@@ -70,7 +56,7 @@ const ShopsGallery = () => {
   const activeShop = shops[activeIndex];
 
   return (
-    <section id="shops" className="py-24 bg-bg text-text-light px-4 relative overflow-hidden">
+    <section id="showrooms" className="py-24 bg-bg text-text-light px-4 relative overflow-hidden">
       {/* Decorative background blurs */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-accent/15 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-star/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -93,7 +79,7 @@ const ShopsGallery = () => {
               transition={{ delay: 0.1 }}
               className="text-4xl md:text-6xl font-syne font-black tracking-tight uppercase"
             >
-              Experience our <br /><span className="text-accent">Outlets.</span>
+              Experience our <br /><span className="text-accent">Showrooms.</span>
             </motion.h2>
           </div>
           <motion.p
@@ -103,7 +89,7 @@ const ShopsGallery = () => {
             transition={{ delay: 0.2 }}
             className="text-lg text-text-light/70 max-w-md leading-relaxed"
           >
-            We've elevated the sugarcane experience. Visit our clean, modern, and youth-focused setups across Kerala.
+            Step inside our gallery. Explore real-scale setups showcasing premium porcelain slabs, luxury baths, and modular designs.
           </motion.p>
         </div>
 
@@ -130,12 +116,12 @@ const ShopsGallery = () => {
             </AnimatePresence>
 
             {/* Quick status badge */}
-            <div className="absolute top-6 left-6 z-20 flex items-center gap-2 bg-accent text-text-dark font-bold px-4 py-2 rounded-full shadow-lg text-xs uppercase tracking-wider">
+            <div className="absolute top-6 left-6 z-20 bg-bg-light/95 backdrop-blur-sm text-text-dark text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-full flex items-center gap-2 shadow-lg border border-black/5 select-none transition-all duration-300">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-text-dark opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-text-dark"></span>
               </span>
-              Live Store
+              Gallery Space
             </div>
           </div>
 
@@ -181,7 +167,7 @@ const ShopsGallery = () => {
                         <polyline points="12 6 12 12 16 14"></polyline>
                       </svg>
                       <p className="text-text-dark/75 font-semibold text-base">
-                        Open Daily: 10:00 AM - 11:30 PM
+                        Open Daily: 9:00 AM - 8:00 PM
                       </p>
                     </div>
                   </div>
@@ -189,13 +175,15 @@ const ShopsGallery = () => {
 
                 <div className="pt-6">
                   <a
-                    href={activeShop.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsAutoPlay(false)}
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      setIsAutoPlay(false);
+                    }}
                     className="inline-flex items-center justify-between w-full sm:w-auto sm:gap-8 bg-bg text-bg-light px-8 py-5 rounded-2xl font-bold hover:bg-accent hover:text-text-dark transition-all duration-300 shadow-lg hover:shadow-accent/20 group text-lg"
                   >
-                    <span>Get Directions</span>
+                    <span>Enquire Now</span>
                     <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center transform group-hover:translate-x-1 transition-transform duration-300 ml-4">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#143601" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>

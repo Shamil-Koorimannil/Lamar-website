@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
+import lamarHeroImg from '../assets/products/Lamar img 1.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,20 +28,11 @@ const ProductCarouselHero = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const frameCount = isMobile ? 609 : 287;
+    const frameCount = 192;
     
     const currentFrame = index => {
-      if (!isMobile) {
-        return `/video-sequence/freepik_a-cinematic-highend-comme_2823566962%20(1)_${1000 + index}.webp`;
-      } else {
-        if (index <= 303) {
-          return `/cane-to-lemon-mob/cane to lemon - mob${String(index).padStart(3, '0')}.webp`;
-        } else {
-          // 304 to 608 maps to 0 to 304 in melon index
-          const melonIndex = index - 304;
-          return `/lemon-to-melon-mob/Lemon to melon - mob${String(melonIndex).padStart(3, '0')}.webp`;
-        }
-      }
+      const frameNum = String(index + 1).padStart(3, '0');
+      return `/Lamar video/ezgif-frame-${frameNum}.jpg`;
     };
 
     // Set a reasonable landing frame count to load fast, then stream the rest
@@ -249,6 +241,74 @@ const ProductCarouselHero = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, [isMobile]);
+
+  if (isMobile) {
+    return (
+      <section className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center px-6">
+        {/* Premium Background Mockup */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={lamarHeroImg} 
+            alt="Lamar Luxury Showroom" 
+            className="w-full h-full object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90"></div>
+        </div>
+
+        {/* Premium Content Overlay */}
+        <div className="relative z-10 text-center space-y-6 max-w-md">
+          <motion.span 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-xs uppercase tracking-[0.25em] font-semibold text-accent"
+          >
+            Lamar Home Gallery
+          </motion.span>
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-4xl sm:text-5xl font-syne font-black text-white leading-tight uppercase"
+          >
+            Designing <br />
+            <span className="text-accent">Beautiful</span> Spaces
+          </motion.h1>
+
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-white/70 text-sm sm:text-base leading-relaxed"
+          >
+            Elevate your home with our curated collection of luxury porcelain slabs, premium sanitary fittings, and modern wellness setups.
+          </motion.p>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="pt-4"
+          >
+            <a 
+              href="#collections"
+              onClick={(e) => {
+                e.preventDefault();
+                const collectionsSection = document.getElementById('collections');
+                if (collectionsSection) {
+                  collectionsSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="inline-block px-8 py-4 bg-accent text-bg font-syne font-bold rounded-full shadow-lg active:scale-95 transition-transform"
+            >
+              Explore Collections
+            </a>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section ref={containerRef} className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center">

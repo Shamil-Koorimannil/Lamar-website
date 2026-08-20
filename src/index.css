@@ -5,13 +5,13 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #143601;
-  --color-bg-light: #fefae0;
-  --color-accent: #8dc63f;
-  --color-text-dark: #143601;
-  --color-text-light: #fefae0;
+  --color-bg: #000000;
+  --color-bg-light: #ffffff;
+  --color-accent: #0a82c3;
+  --color-text-dark: #000000;
+  --color-text-light: #ffffff;
   --color-star: #f4d03f;
-  --color-bubble: rgba(141, 198, 63, 0.15);
+  --color-bubble: rgba(10, 130, 195, 0.15);
 }
 
 html {

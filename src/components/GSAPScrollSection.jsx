@@ -37,11 +37,10 @@ const GSAPScrollSection = () => {
 
         {/* Panel 1 */}
         <div className="panel w-full md:w-screen h-screen flex flex-col items-center justify-center p-8 relative flex-shrink-0">
-          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-accent uppercase leading-none">Fresh Juice,<br />No Nonsense.</h2>
+          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-accent uppercase leading-none">Premium Surfaces,<br />Endless Beauty.</h2>
           <p className="text-xl md:text-2xl font-sans text-center max-w-2xl opacity-80 mt-4 leading-relaxed">
-            Coolcane reimagines the everyday drink by bringing structure, cleanliness, and creativity. We transform a basic refreshment into exciting live crushed sugarcane juice blends.
+            Discover our collection of luxury porcelain slabs, vitrified tiles, and marble finishes that bring depth, texture, and seamless grandeur to your walls and floors.
           </p>
-          {/* abstract graphic representing cane */}
           <div className="absolute -z-10 opacity-20 transform -rotate-12 scale-150">
             <div className="w-96 h-[800px] bg-accent/30 rounded-full blur-3xl"></div>
           </div>
@@ -49,9 +48,9 @@ const GSAPScrollSection = () => {
 
         {/* Panel 2 */}
         <div className="panel w-full md:w-screen h-screen flex flex-col items-center justify-center p-8 relative flex-shrink-0">
-          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-bg-light uppercase leading-none">Drink Clean.<br />Feel Cool.</h2>
+          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-bg-light uppercase leading-none">Luxury Baths,<br />Daily Sanctuary.</h2>
           <p className="text-xl md:text-2xl font-sans text-center max-w-2xl text-bg-light/80 mt-4 leading-relaxed">
-            To deliver a clean, refreshing, and consistent live crushed sugarcane juice experience by combining natural ingredients, innovative flavors, and high hygiene standards.
+            Transform your daily routines with modern, water-efficient closets, designer wash basins, and multi-function shower systems from the world's finest sanitaryware brands.
           </p>
           <div className="absolute -z-10 opacity-20 transform rotate-12 scale-110 translate-y-20">
             <div className="w-80 h-[800px] bg-bg-light/20 rounded-full blur-3xl"></div>
@@ -60,11 +59,10 @@ const GSAPScrollSection = () => {
 
         {/* Panel 3 */}
         <div className="panel w-full md:w-screen h-screen flex flex-col items-center justify-center p-8 relative flex-shrink-0">
-          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-star uppercase leading-none">Live Crushed<br />Live Refreshment</h2>
+          <h2 className="text-5xl md:text-8xl font-syne font-bold text-center mb-4 text-star uppercase leading-none">Inspired Setups,<br />Bespoke Living.</h2>
           <p className="text-xl md:text-2xl font-sans text-center max-w-2xl opacity-80 mt-4 mb-8 leading-relaxed">
-            Live crushed sugarcane juice is freshly extracted on the spot to deliver pure taste, instant energy, and a truly authentic refreshment experience.
+            From luxury wellness jacuzzis and bath tubs to custom modular kitchen surfaces, we coordinate the finest interior building materials to help you build the home you have always imagined.
           </p>
-
         </div>
 
       </div>
