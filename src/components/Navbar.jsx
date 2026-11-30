@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-const logoWhite = '/Lamar logo white.png';
-const logoBlue = '/Lamar logo blue.png';
+
 const Menu = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
 const X = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>;
 const Facebook = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>;
@@ -85,8 +84,8 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-20">
 
           {/* Logo */}
-          <Link to="/" className="flex-shrink-0 flex items-center gap-2 text-text-light cursor-pointer">
-            <img src={isOverLightSection ? logoBlue : logoWhite} alt="Lamar Home Gallery Logo" className="h-10 sm:h-12 lg:h-14 w-auto object-contain" />
+          <Link to="/" className={`flex shrink-0 items-center rounded-md px-2.5 py-1.5 ${isOverLightSection ? '' : 'bg-white'}`}>
+            <img src="/lamar-logo.png" width={720} height={179} alt="Lamar Home Gallery" className="h-7 w-auto sm:h-8 lg:h-9" />
           </Link>
 
           {/* Desktop Links */}
