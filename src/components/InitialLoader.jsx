@@ -88,7 +88,7 @@ const InitialLoader = ({ onComplete }) => {
         
         <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden my-6 relative">
           <motion.div 
-            className="absolute top-0 left-0 h-full bg-accent shadow-[0_0_10px_rgba(141,198,63,0.8)]"
+            className="absolute top-0 left-0 h-full bg-accent shadow-[0_0_10px_rgba(10,130,195,0.8)]"
             initial={{ width: "0%" }}
             animate={{ width: `${progress}%` }}
             transition={{ ease: "easeOut", duration: 0.2 }}

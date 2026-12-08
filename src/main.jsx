@@ -1,37 +1,42 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import App from './App.jsx';
 import './index.css';
-import Lenis from 'lenis';
 import ErrorBoundary from './ErrorBoundary.jsx';
 
-console.warn("=== MAIN.JSX IS EXECUTING ===");
+gsap.registerPlugin(ScrollTrigger);
+
+// index.html carries default SEO tags for crawlers that don't run JavaScript.
+// Once React is running, each page renders its own tags, so drop the static copies to avoid duplicates.
+document.querySelectorAll('head [data-static-seo]').forEach((el) => el.remove());
 
 function Root() {
-  console.warn("=== ROOT COMPONENT RENDER ===");
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
       touchMultiplier: 2,
-      infinite: false,
     });
+    window.__lenis = lenis;
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
+    // Drive Lenis from GSAP's ticker so the scroll-scrubbed hero and Lenis stay in sync (no jitter).
+    lenis.on('scroll', ScrollTrigger.update);
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(tick);
       lenis.destroy();
+      window.__lenis = undefined;
     };
   }, []);
 

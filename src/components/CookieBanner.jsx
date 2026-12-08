@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem('mana-cookie-consent');
+    const consent = localStorage.getItem('lamar-cookie-consent');
     if (!consent) {
       const timer = setTimeout(() => {
         setIsVisible(true);
@@ -16,7 +17,7 @@ const CookieBanner = () => {
 
   const acceptCookies = () => {
     setIsVisible(false);
-    localStorage.setItem('mana-cookie-consent', 'true');
+    localStorage.setItem('lamar-cookie-consent', 'true');
   };
 
   return (
@@ -27,10 +28,10 @@ const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 50, opacity: 0 }}
           transition={{ type: 'spring', damping: 20 }}
-          className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-[90] bg-bg/95 backdrop-blur-md border border-white/10 rounded-full pl-5 pr-3 py-2 flex items-center gap-4 w-fit max-w-[calc(100%-2rem)] sm:max-w-sm md:max-w-md shadow-2xl"
+          className="fixed bottom-24 left-4 md:bottom-6 md:left-6 z-[90] bg-bg/95 backdrop-blur-md border border-white/10 rounded-full pl-5 pr-3 py-2 flex items-center gap-4 w-fit max-w-[calc(100%-2rem)] sm:max-w-sm md:max-w-md shadow-2xl"
         >
           <p className="text-text-light text-xs font-semibold leading-none flex-1 truncate">
-            We use cookies.
+            We use cookies. <Link to="/privacy" className="underline text-accent">Learn more</Link>
           </p>
           <button 
             onClick={acceptCookies}

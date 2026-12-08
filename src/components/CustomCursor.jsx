@@ -1,56 +1,40 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+// Uses motion values (no React re-render per mouse move) for a smooth cursor.
 const CustomCursor = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const s = useMotionValue(1);
+  const spring = { stiffness: 500, damping: 28, mass: 0.5 };
+  const sx = useSpring(x, spring);
+  const sy = useSpring(y, spring);
+  const ss = useSpring(s, spring);
 
   useEffect(() => {
-    const updateMousePosition = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    document.body.classList.add('has-custom-cursor');
+
+    const move = (e) => {
+      x.set(e.clientX - 10);
+      y.set(e.clientY - 10);
+    };
+    const over = (e) => {
+      const t = e.target;
+      const interactive = t.closest && t.closest('a, button, input, select, textarea, label, .cursor-pointer');
+      s.set(interactive ? 2.5 : 1);
     };
 
-    const handleMouseOver = (e) => {
-      const target = e.target;
-      if (
-        target.tagName.toLowerCase() === 'a' ||
-        target.tagName.toLowerCase() === 'button' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('cursor-pointer') ||
-        target.closest('.cursor-pointer')
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
-    };
-
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
-
+    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('mouseover', over, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
+      document.body.classList.remove('has-custom-cursor');
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseover', over);
     };
-  }, []);
+  }, [x, y, s]);
 
-  return (
-    <motion.div
-      className="custom-cursor hidden md:block"
-      animate={{
-        x: mousePosition.x - 10,
-        y: mousePosition.y - 10,
-        scale: isHovering ? 2.5 : 1,
-      }}
-      transition={{
-        type: 'spring',
-        stiffness: 500,
-        damping: 28,
-        mass: 0.5,
-      }}
-    />
-  );
+  return <motion.div className="custom-cursor hidden md:block" style={{ x: sx, y: sy, scale: ss }} aria-hidden="true" />;
 };
 
 export default CustomCursor;

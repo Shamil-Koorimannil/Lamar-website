@@ -1,19 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 // Import Lamar premium products
-import washBasin1 from '../assets/products/Wash basin 1.png';
-import washBasin2 from '../assets/products/Wash basin 2.png';
-import bathTub1 from '../assets/products/Bath tub 1.png';
-import bathTub2 from '../assets/products/Bath tub 2.png';
-import closet1 from '../assets/products/Closet 1.png';
-import closet2 from '../assets/products/Closet 2.png';
-import jacuzzi1 from '../assets/products/Jacuzzi 1.png';
-import jacuzzi2 from '../assets/products/Jacuzzi 2.png';
-import kitchen from '../assets/products/Kitchen.png';
-import shower from '../assets/products/Shower 1.png';
-import tiles from '../assets/products/Tiles 1.png';
-import setup1 from '../assets/products/Lamar img 1.png';
+import washBasin1 from '../assets/products/wash-basin-1.webp';
+import washBasin2 from '../assets/products/wash-basin-2.webp';
+import bathTub1 from '../assets/products/bath-tub-1.webp';
+import bathTub2 from '../assets/products/bath-tub-2.webp';
+import closet1 from '../assets/products/closet-1.webp';
+import closet2 from '../assets/products/closet-2.webp';
+import jacuzzi1 from '../assets/products/jacuzzi-1.webp';
+import jacuzzi2 from '../assets/products/jacuzzi-2.webp';
+import kitchen from '../assets/products/kitchen.webp';
+import shower from '../assets/products/shower-1.webp';
+import tiles from '../assets/products/tiles-1.webp';
+import setup1 from '../assets/products/lamar-img-1.webp';
 
 const ProductGrid = () => {
   const products = [
@@ -62,7 +63,7 @@ const ProductGrid = () => {
                 className="w-full aspect-[4/5] rounded-[2rem] flex items-center justify-center relative overflow-hidden transition-all duration-500 mb-4 p-0 group-hover:-translate-y-1.5 group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.08)] bg-white border border-black/5"
               >
                 {/* Product Image - Box fit (object-cover) to fill the curved frame directly */}
-                <img 
+                <img loading="lazy" decoding="async"
                   src={prod.image} 
                   alt={prod.name} 
                   className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105 relative z-10" 
@@ -82,6 +83,15 @@ const ProductGrid = () => {
           ))}
         </div>
 
+        <div className="mt-14 flex justify-center">
+          <Link
+            to="/collections"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-black text-white font-syne font-bold hover:bg-accent transition-colors duration-300 group"
+          >
+            View All Collections
+            <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

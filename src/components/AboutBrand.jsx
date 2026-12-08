@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import lamarSetup2 from '../assets/products/Lamar img 2.png';
+import lamarSetup2 from '../assets/products/lamar-img-2.webp';
 
 const AboutBrand = () => {
   return (
@@ -18,7 +18,7 @@ const AboutBrand = () => {
           </div>
 
           <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
-            <img 
+            <img loading="lazy" decoding="async"
               src={lamarSetup2} 
               alt="Lamar Luxury Concept" 
               className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-90"

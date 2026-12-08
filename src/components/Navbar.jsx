@@ -1,120 +1,115 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-const logoWhite = '/Lamar logo white.png';
-const logoBlue = '/Lamar logo blue.png';
-const Menu = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
-const X = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>;
-const Facebook = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>;
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { navLinks, business } from '../data/site';
+import SocialIcons, { PhoneIcon } from './SocialIcons';
 
-const Instagram = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>;
-const PlusIcon = ({ size, className }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>;
+const logoWhite = '/logo-white.webp';
+const logoBlue = '/logo-blue.webp';
 
-const flavours = [
-  { name: 'Grapefruit', color: '#f79f8e' },
-  { name: 'Blackberry & Hibiscus', color: '#c387ad' },
-  { name: 'Tropical', color: '#f7c059' },
-  { name: 'Melon & Mint', color: '#97d299' },
-  { name: 'Discovery Box', color: '#e4dfd8' }
-];
+const PlusIcon = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <line x1="12" y1="5" x2="12" y2="19"></line>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+  </svg>
+);
+
+const LIGHT = ['bg-bg-light', 'bg-[var(--color-bg-light)]', 'bg-white'];
+const DARK = ['bg-bg', 'bg-black', 'bg-accent'];
+
+// Walk up from the section under the navbar to the nearest element that sets a background.
+const isLightSection = (el) => {
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.dataset?.navTheme) return n.dataset.navTheme === 'light';
+    if (LIGHT.some((c) => n.classList.contains(c))) return true;
+    if (DARK.some((c) => n.classList.contains(c))) return false;
+  }
+  return false;
+};
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isOverLightSection, setIsOverLightSection] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const isMobile = window.innerWidth < 768;
-      const heroPinDuration = isMobile ? 1500 : 3000;
-      // Wait until we scroll past the hero pin AND the height of the hero section itself
-      if (window.scrollY >= heroPinDuration + window.innerHeight - 80) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      // On home, stay transparent until the pinned hero animation is over.
+      const threshold = isHome ? (window.innerWidth < 768 ? 80 : 3000 + window.innerHeight - 80) : 40;
+      setIsScrolled(window.scrollY >= threshold);
 
-      const sections = document.querySelectorAll('section');
-      let currentSection = null;
-
-      sections.forEach(section => {
+      let current = null;
+      document.querySelectorAll('main section, footer').forEach((section) => {
         const rect = section.getBoundingClientRect();
-        // Check if section is currently under the navbar
-        if (rect.top <= 80 && rect.bottom >= 20) {
-          currentSection = section;
-        }
+        if (rect.top <= 80 && rect.bottom >= 20) current = section;
       });
-
-      if (currentSection && (currentSection.classList.contains('bg-bg-light') || currentSection.classList.contains('bg-[var(--color-bg-light)]'))) {
-        setIsOverLightSection(true);
-      } else {
-        setIsOverLightSection(false);
+      setIsOverLightSection(Boolean(current && isLightSection(current)));
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome, pathname]);
 
-  const handleScrollTo = (e, id) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsMobileMenuOpen(false);
-  };
 
-  const textColorClass = isOverLightSection ? 'text-[#143601]' : 'text-text-light';
-  const iconColorClass = isOverLightSection ? 'text-[#143601]' : 'text-text-light';
+  const textColor = isOverLightSection ? 'text-black' : 'text-white';
+  const mobileBg = isOverLightSection ? 'bg-white/95 border-black/10' : 'bg-black/95 border-white/10';
 
-  const mobileBgClass = isOverLightSection ? 'bg-bg-light/95 border-black/10' : 'bg-bg/95 border-white/10';
-  const mobileTextColorClass = isOverLightSection ? 'text-[#143601]' : 'text-text-light';
-  const mobileIconColorClass = isOverLightSection ? 'text-[#143601]' : 'text-text-light';
-
+  const linkClass = ({ isActive }) =>
+    `relative font-medium text-sm transition-colors hover:text-accent ${textColor} ${isActive ? 'after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:bg-accent after:rounded-full' : ''}`;
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-[100] transition-colors duration-300 ${isScrolled
-            ? (isOverLightSection ? 'bg-bg-light/90 backdrop-blur-md' : 'bg-bg/90 backdrop-blur-md')
-            : 'bg-transparent'
-          }`}
+        aria-label="Main navigation"
+        className={`fixed top-0 left-0 w-full z-[100] transition-colors duration-300 ${
+          isScrolled ? (isOverLightSection ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-black/80 backdrop-blur-md') : 'bg-transparent'
+        }`}
       >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <Link to="/" className="flex-shrink-0 flex items-center gap-2" aria-label="Lamar Home Gallery home">
+              <img
+                src={isOverLightSection ? logoBlue : logoWhite}
+                alt="Lamar Home Gallery logo"
+                width="160"
+                height="90"
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
+              />
+            </Link>
 
-          {/* Logo */}
-          <Link to="/" className="flex-shrink-0 flex items-center gap-2 text-text-light cursor-pointer">
-            <img src={isOverLightSection ? logoBlue : logoWhite} alt="Lamar Home Gallery Logo" className="h-10 sm:h-12 lg:h-14 w-auto object-contain" />
-          </Link>
+            <div className="hidden md:flex items-center space-x-8">
+              {navLinks.map((l) => (
+                <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>
+                  {l.label}
+                </NavLink>
+              ))}
+            </div>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#about" onClick={(e) => handleScrollTo(e, 'about')} className={`${textColorClass} hover:text-text-dark transition-colors font-medium text-sm`}>About</a>
-
-            <a href="#collections" onClick={(e) => handleScrollTo(e, 'collections')} className={`${textColorClass} hover:text-text-dark transition-colors font-medium text-sm`}>Collections</a>
-
-            <a href="#showrooms" onClick={(e) => handleScrollTo(e, 'showrooms')} className={`${textColorClass} hover:text-text-dark transition-colors font-medium text-sm`}>Showrooms</a>
-            <a href="#reviews" onClick={(e) => handleScrollTo(e, 'reviews')} className={`${textColorClass} hover:text-text-dark transition-colors font-medium text-sm`}>Reviews</a>
-            <a href="#contact" onClick={(e) => handleScrollTo(e, 'contact')} className={`${textColorClass} hover:text-text-dark transition-colors font-medium text-sm`}>Contact</a>
-          </div>
-
-          {/* Right Section */}
-          <div className="hidden md:flex items-center space-x-6">
-            <div className="flex space-x-3">
-              <a href="#" className={`${iconColorClass} hover:text-text-dark transition-colors`}><Facebook size={18} /></a>
-              <a href="#" className={`${iconColorClass} hover:text-text-dark transition-colors`}><Instagram size={18} /></a>
+            <div className="hidden md:flex items-center gap-5">
+              <SocialIcons size={18} className="gap-4" linkClassName={`${textColor} hover:text-accent`} />
+              <a
+                href={business.phoneHref}
+                className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-white text-sm font-semibold hover:bg-[var(--color-accent-dark)] transition-colors"
+              >
+                <PhoneIcon size={14} />
+                Call Us
+              </a>
             </div>
           </div>
-
-          {/* Mobile FAB is positioned globally */}
         </div>
-      </div>
-
       </nav>
 
-      {/* Mobile FAB Navigation */}
+      {/* Mobile FAB navigation */}
       <div className="md:hidden fixed bottom-6 right-6 z-[101]">
         <AnimatePresence>
           {isMobileMenuOpen && (
@@ -123,30 +118,34 @@ const Navbar = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 20 }}
               style={{ originX: 1, originY: 1 }}
-              className={`absolute bottom-20 right-0 mb-4 ${mobileBgClass} backdrop-blur-xl border rounded-3xl p-6 shadow-2xl flex flex-col space-y-6 min-w-[220px] transition-all duration-300`}
+              className={`absolute bottom-20 right-0 mb-4 ${mobileBg} backdrop-blur-xl border rounded-3xl p-6 shadow-2xl flex flex-col space-y-5 min-w-[230px]`}
             >
-              <a href="#about" className={`text-2xl font-syne ${mobileTextColorClass} font-bold hover:text-accent transition-colors`} onClick={(e) => handleScrollTo(e, 'about')}>About</a>
-              <a href="#collections" className={`text-2xl font-syne ${mobileTextColorClass} font-bold hover:text-accent transition-colors`} onClick={(e) => handleScrollTo(e, 'collections')}>Collections</a>
-              <a href="#showrooms" className={`text-2xl font-syne ${mobileTextColorClass} font-bold hover:text-accent transition-colors`} onClick={(e) => handleScrollTo(e, 'showrooms')}>Showrooms</a>
-              <a href="#reviews" className={`text-2xl font-syne ${mobileTextColorClass} font-bold hover:text-accent transition-colors`} onClick={(e) => handleScrollTo(e, 'reviews')}>Reviews</a>
-              <a href="#contact" className={`text-2xl font-syne ${mobileTextColorClass} font-bold hover:text-accent transition-colors`} onClick={(e) => handleScrollTo(e, 'contact')}>Contact</a>
-
-              <div className={`pt-6 border-t ${isOverLightSection ? 'border-black/10' : 'border-white/10'} flex space-x-6 justify-between transition-colors duration-300`}>
-                <a href="#" className={`${mobileIconColorClass} hover:text-accent transition-colors`}><Facebook size={22} /></a>
-                <a href="#" className={`${mobileIconColorClass} hover:text-accent transition-colors`}><Instagram size={22} /></a>
+              {navLinks.map((l, i) => (
+                <motion.div key={l.to} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+                  <NavLink
+                    to={l.to}
+                    end={l.to === '/'}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={({ isActive }) => `text-2xl font-syne font-bold transition-colors ${isActive ? 'text-accent' : isOverLightSection ? 'text-black' : 'text-white'}`}
+                  >
+                    {l.label}
+                  </NavLink>
+                </motion.div>
+              ))}
+              <div className={`pt-5 border-t ${isOverLightSection ? 'border-black/10' : 'border-white/10'}`}>
+                <SocialIcons size={22} className="gap-6" linkClassName={`${isOverLightSection ? 'text-black' : 'text-white'} hover:text-accent`} />
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="w-16 h-16 bg-accent text-bg rounded-full flex items-center justify-center shadow-xl transform transition-transform active:scale-95 hover:scale-105"
+          onClick={() => setIsMobileMenuOpen((o) => !o)}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          className="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center shadow-xl transform transition-transform active:scale-95 hover:scale-105"
         >
-          <motion.div
-            animate={{ rotate: isMobileMenuOpen ? 45 : 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          >
+          <motion.div animate={{ rotate: isMobileMenuOpen ? 45 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
             <PlusIcon size={32} />
           </motion.div>
         </button>

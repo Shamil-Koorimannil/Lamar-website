@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import lamarSetup1 from '../assets/products/Lamar img 1.png';
-import lamarSetup2 from '../assets/products/Lamar img 2.png';
-import kitchenSetup from '../assets/products/Kitchen.png';
-import showerSetup from '../assets/products/Shower 1.png';
+import lamarSetup1 from '../assets/products/lamar-img-1.webp';
+import lamarSetup2 from '../assets/products/lamar-img-2.webp';
+import kitchenSetup from '../assets/products/kitchen.webp';
+import showerSetup from '../assets/products/shower-1.webp';
 
 const shops = [
   {
@@ -106,7 +106,7 @@ const ShopsGallery = () => {
                 transition={{ duration: 0.7 }}
                 className="absolute inset-0 w-full h-full"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={activeShop.image}
                   alt={activeShop.name}
                   className="w-full h-full object-cover select-none pointer-events-none"
@@ -167,7 +167,7 @@ const ShopsGallery = () => {
                         <polyline points="12 6 12 12 16 14"></polyline>
                       </svg>
                       <p className="text-text-dark/75 font-semibold text-base">
-                        Open Daily: 9:00 AM - 8:00 PM
+                        Mon – Sat: 9:00 AM – 7:30 PM · Sunday Holiday
                       </p>
                     </div>
                   </div>
@@ -185,7 +185,7 @@ const ShopsGallery = () => {
                   >
                     <span>Enquire Now</span>
                     <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center transform group-hover:translate-x-1 transition-transform duration-300 ml-4">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#143601" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                       </svg>
@@ -214,7 +214,7 @@ const ShopsGallery = () => {
                 whileHover={{ y: -4 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={shop.image}
                   alt={shop.name}
                   className="absolute inset-0 w-full h-full object-cover pointer-events-none"

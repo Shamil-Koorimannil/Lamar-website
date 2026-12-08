@@ -10,4 +10,16 @@ export default defineConfig({
     strictPort: true,
   },
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Separate long-lived vendor chunks so returning visitors keep them cached between deploys.
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+          gsap: ['gsap', 'lenis'],
+        },
+      },
+    },
+  },
 })
