@@ -89,7 +89,7 @@ const ContactCta = () => {
   };
 
   return (
-    <section id="contact" ref={containerRef} className="py-24 px-4 bg-bg-light relative overflow-hidden">
+    <section id="contact" ref={containerRef} className="py-20 md:py-24 px-5 md:px-4 bg-bg-light relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
@@ -101,21 +101,21 @@ const ContactCta = () => {
           <h2 className="text-sm uppercase tracking-[0.2em] font-sans text-bg font-bold">
             Connect With Us
           </h2>
-          <h3 className="text-4xl md:text-6xl font-syne font-black text-bg leading-tight">
+          <h3 className="text-[2.1rem] sm:text-4xl md:text-6xl font-syne font-black text-bg leading-[1.05]">
             Let's Build Your Dream Home.
           </h3>
-          <p className="text-lg md:text-xl font-sans text-bg/80 max-w-lg">
+          <p className="text-base md:text-xl font-sans text-bg/75 max-w-lg">
             Whether it's a new construction or a complete home renovation, tell us your ideas. We provide the finest global materials; you build the dream.
           </p>
-          <p className="text-sm font-sans text-bg/70">
-            <a href={business.phoneHref} className="font-semibold text-accent hover:underline">{business.phoneDisplay}</a>
-            <span className="mx-2">·</span>
-            {hoursSummary}
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-sm font-sans text-bg/70">
+            <a href={business.phoneHref} className="py-1 font-semibold text-accent hover:underline">{business.phoneDisplay}</a>
+            <span className="hidden sm:inline">·</span>
+            <span>{hoursSummary}</span>
+          </div>
           <div className="pt-4">
              <button 
                onClick={() => setShowForm(true)}
-               className="px-8 py-4 bg-bg text-text-light font-syne font-bold rounded-full hover:bg-accent hover:text-bg transition-colors duration-300"
+               className="w-full sm:w-auto px-8 py-4 bg-bg text-text-light font-syne font-bold rounded-full hover:bg-accent transition-colors duration-300"
              >
                Enquire Now
              </button>
@@ -123,7 +123,7 @@ const ContactCta = () => {
         </div>
 
         {/* Right Side: Showcase Card / Form */}
-        <div ref={cardRef} className="flex-1 w-full max-w-md relative min-h-[480px]">
+        <div ref={cardRef} className="flex-1 w-full max-w-md relative min-h-[440px] sm:min-h-[480px]">
           <AnimatePresence mode="wait">
             {!showForm ? (
               <motion.div 
@@ -132,7 +132,7 @@ const ContactCta = () => {
                 animate={{ opacity: 1, rotateY: 0 }}
                 exit={{ opacity: 0, rotateY: 90 }}
                 transition={{ duration: 0.4 }}
-                className="absolute inset-0 bg-bg text-text-light rounded-3xl p-8 shadow-2xl overflow-hidden group"
+                className="absolute inset-0 bg-bg text-text-light rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden group"
               >
                  <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                  
@@ -170,7 +170,7 @@ const ContactCta = () => {
                 animate={{ opacity: 1, rotateY: 0 }}
                 exit={{ opacity: 0, rotateY: -90 }}
                 transition={{ duration: 0.4 }}
-                className="absolute inset-0 bg-white border border-black/10 rounded-3xl p-8 shadow-2xl overflow-hidden flex flex-col"
+                className="absolute inset-0 bg-white border border-black/10 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden flex flex-col"
               >
                 <div className="flex justify-between items-center mb-6">
                   <h4 className="text-2xl font-syne font-bold text-bg">Material Inquiry</h4>

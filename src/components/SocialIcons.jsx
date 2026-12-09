@@ -33,21 +33,25 @@ const items = [
   { href: socials.whatsapp, label: 'Chat with Lamar Home Gallery on WhatsApp', Icon: WhatsAppIcon },
 ];
 
+// Each icon sits in a 44px tap area (comfortable for fingers) even when the icon itself is small.
 const SocialIcons = ({ size = 20, className = '', linkClassName = '' }) => (
   <div className={`flex items-center ${className}`}>
-    {items.map(({ href, label, Icon }) => (
-      <a
-        key={label}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label}
-        title={label}
-        className={`transition-colors ${linkClassName}`}
-      >
-        <Icon size={size} />
-      </a>
-    ))}
+    {items.map((item) => {
+      const IconCmp = item.Icon;
+      return (
+        <a
+          key={item.label}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={item.label}
+          title={item.label}
+          className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] -m-2 rounded-full transition-all duration-300 hover:-translate-y-0.5 ${linkClassName}`}
+        >
+          <IconCmp size={size} />
+        </a>
+      );
+    })}
   </div>
 );
 

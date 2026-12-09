@@ -1,60 +1,91 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import lamarSetup2 from '../assets/products/lamar-img-2.webp';
+import { Reveal, SplitReveal, ImageReveal, CountUp } from './Reveal';
+import { business } from '../data/site';
 
-const AboutBrand = () => {
-  return (
-    <section id="about" className="py-24 bg-bg text-text-light px-4">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div className="space-y-8">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-syne font-bold mb-6 text-accent uppercase">About Lamar</h2>
-            <p className="text-lg opacity-80 mb-6 leading-relaxed">
-              Lamar Home Gallery is a premier destination for luxury building materials, specializing in curated collections of premium vitrified tiles, designer sanitaryware, and modern home decor solutions. We empower homeowners, architects, and designers to create stunning, durable, and sophisticated living spaces.
-            </p>
-            <p className="text-lg opacity-80 mb-6 leading-relaxed">
-              By collaborating with global industry leaders and trusted brands, we ensure that every product we showcase meets the highest standards of structural integrity, finish, and design innovation.
-            </p>
-          </div>
+const pillars = [
+  {
+    title: 'Mission',
+    border: 'border-accent',
+    text: 'To deliver premium quality, aesthetics and reliability in tiles and sanitaryware, matching the lifestyle of our clients with the best materials and personal showroom guidance.',
+  },
+  {
+    title: 'Vision',
+    border: 'border-star',
+    text: 'To become the standard for premium home fittings and tiles in Kerala, inspiring elegant spaces through modern design, durability and a smooth buying experience.',
+  },
+  {
+    title: 'Our Story',
+    border: 'border-accent',
+    text: 'Born from a passion for great design, Lamar Home Gallery brings H & R Johnson, Cera, Kerowhite, American Standard, AGL, Parryware, Italex, Italica, Donato and Rock together under one roof in Perinthalmanna.',
+  },
+];
 
-          <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
-            <img loading="lazy" decoding="async"
-              src={lamarSetup2} 
-              alt="Lamar Luxury Concept" 
-              className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-90"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="text-xs uppercase font-bold tracking-widest text-accent mb-1 inline-block">Curated Quality</span>
-              <p className="text-white font-syne font-bold text-lg">Sophistication in every tile slab design.</p>
-            </div>
-          </div>
+const stats = [
+  { to: business.rating.value, decimals: 1, suffix: '★', label: 'Google rating' },
+  { to: 10, suffix: '', label: 'Leading brands' },
+  { to: business.rating.count, suffix: '+', label: 'Happy reviews' },
+];
+
+const AboutBrand = () => (
+  <section id="about" className="py-20 md:py-28 bg-bg text-text-light px-5 md:px-4 overflow-hidden">
+    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="space-y-8">
+        <div>
+          <Reveal y={20}>
+            <p className="text-accent text-xs font-bold uppercase tracking-[0.3em] mb-4">Who we are</p>
+          </Reveal>
+          <SplitReveal text="About Lamar" className="text-4xl md:text-6xl font-syne font-black mb-6 uppercase leading-none" />
+          <Reveal delay={0.1}>
+            <p className="text-base md:text-lg text-white/75 mb-5 leading-relaxed">
+              Lamar Home Gallery is a premier destination for luxury building materials: premium vitrified tiles, designer sanitaryware and modern bath
+              solutions for homeowners, architects and designers.
+            </p>
+            <p className="text-base md:text-lg text-white/75 leading-relaxed">
+              We work with global industry leaders and trusted brands, so every product we showcase meets high standards of finish, strength and design.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="space-y-12">
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <h3 className="text-3xl font-syne font-bold mb-4 text-bg-light uppercase">Mission</h3>
-            <p className="text-lg opacity-80 leading-relaxed border-l-4 border-accent pl-4">
-              To deliver premium quality, aesthetics, and reliability in home surfacing and sanitaryware, matching the evolving lifestyle preferences of our clients with state-of-the-art materials and personalized showroom guidance.
-            </p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-            <h3 className="text-3xl font-syne font-bold mb-4 text-bg-light uppercase">Vision</h3>
-            <p className="text-lg opacity-80 leading-relaxed border-l-4 border-star pl-4">
-              To become the ultimate standard in premium home fittings and tiles, inspiring the creation of elegant spaces through modern designs, durability, and a smooth procurement experience.
-            </p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-            <h3 className="text-3xl font-syne font-bold mb-4 text-bg-light uppercase">Our Story</h3>
-            <p className="text-lg opacity-80 leading-relaxed border-l-4 border-accent pl-4">
-              Lamar Home Gallery was born out of a passion for great design and premium quality. Recognizing that tiles and sanitary fittings define the identity and longevity of any construction, we set out to create a gallery that showcases not just products, but design potential. <br /><br />
-              Today, we deal with the most prestigious brands globally (H & R Johnson, Cera, Kerowhite, American Standard, AGL, Parryware, Italex, Italica, Donato, and Rock) to bring a rich variety of finishes, textures, and features under one roof, making design dreams a reality.
-            </p>
-          </motion.div>
+        {/* Animated stats */}
+        <div className="grid grid-cols-3 gap-3 md:gap-6">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.1} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:p-5 text-center">
+              <div className="text-2xl md:text-4xl font-syne font-black text-accent leading-none">
+                <CountUp to={s.to} decimals={s.decimals || 0} suffix={s.suffix} />
+              </div>
+              <div className="mt-2 text-[11px] md:text-xs uppercase tracking-wider text-white/55">{s.label}</div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="relative aspect-[16/10] w-full rounded-3xl border border-white/10 shadow-2xl overflow-hidden group">
+          <ImageReveal src={lamarSetup2} alt="Marble-finish tiles in a living space by Lamar Home Gallery" className="absolute inset-0" imgClassName="group-hover:scale-105 transition-transform duration-700" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute bottom-5 left-5 right-5 md:bottom-6 md:left-6 md:right-6">
+            <span className="text-[11px] md:text-xs uppercase font-bold tracking-widest text-accent mb-1 inline-block">Curated Quality</span>
+            <p className="text-white font-syne font-bold text-base md:text-lg">Sophistication in every tile slab design.</p>
+          </div>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="space-y-10 md:space-y-12">
+        {pillars.map((p, i) => (
+          <Reveal key={p.title} delay={i * 0.1} y={30}>
+            <h3 className="text-2xl md:text-3xl font-syne font-bold mb-3 md:mb-4 uppercase">{p.title}</h3>
+            <p className={`text-base md:text-lg text-white/75 leading-relaxed border-l-4 ${p.border} pl-4`}>{p.text}</p>
+          </Reveal>
+        ))}
+        <Reveal delay={0.3}>
+          <Link to="/about" className="inline-flex items-center gap-3 py-3 font-syne font-bold text-white group">
+            <span className="border-b-2 border-accent pb-1">Read our full story</span>
+            <span className="w-10 h-10 rounded-full bg-accent flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </Link>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+);
 
 export default AboutBrand;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SplitReveal } from './Reveal';
 
 const FeaturesSection = () => {
   const features = [
@@ -48,7 +49,7 @@ const FeaturesSection = () => {
   ];
 
   return (
-    <section className="relative w-full py-32 bg-bg px-4 overflow-hidden text-text-light">
+    <section className="relative w-full py-20 md:py-32 bg-bg px-5 md:px-4 overflow-hidden text-text-light">
       
       {/* Background Bubbles */}
       <motion.div
@@ -63,44 +64,42 @@ const FeaturesSection = () => {
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="mb-20">
-          <motion.h2 
-             initial={{ opacity: 0, y: 30 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true, margin: "-100px" }}
-             className="text-5xl md:text-7xl font-syne font-bold mb-4 uppercase"
-          >
-            The Lamar Standard
-          </motion.h2>
-          <motion.p 
-             initial={{ opacity: 0, y: 30 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true, margin: "-100px" }}
-             transition={{ delay: 0.1 }}
-             className="text-xl md:text-2xl text-text-light/80"
+        <div className="mb-12 md:mb-20">
+          <SplitReveal text="The Lamar Standard" className="text-4xl sm:text-5xl md:text-7xl font-syne font-bold mb-4 uppercase leading-none" />
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ delay: 0.2 }}
+            className="text-lg md:text-2xl text-text-light/75 max-w-3xl"
           >
             Curating premium building materials and wellness fittings for custom architectural designs.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {features.map((feature, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="flex flex-col"
+              whileHover={{ y: -8 }}
+              className="group relative flex flex-col p-6 md:p-7 rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden"
             >
-              {/* Feature Icon */}
-              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 mb-6 flex items-center justify-center text-accent">
+              <span className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-accent/0 group-hover:bg-accent/25 blur-3xl transition-colors duration-500" aria-hidden="true" />
+              <motion.div
+                initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.15 + i * 0.1 }}
+                className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/30 mb-5 flex items-center justify-center text-accent"
+              >
                 {feature.icon}
-              </div>
-              <h3 className="text-2xl font-syne font-bold mb-4">{feature.title}</h3>
-              <p className="text-text-light/80 leading-relaxed text-sm md:text-base">
-                {feature.desc}
-              </p>
+              </motion.div>
+              <h3 className="text-xl md:text-2xl font-syne font-bold mb-3">{feature.title}</h3>
+              <p className="text-text-light/75 leading-relaxed text-[15px] md:text-base">{feature.desc}</p>
             </motion.div>
           ))}
         </div>

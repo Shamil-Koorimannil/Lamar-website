@@ -130,3 +130,22 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mobile polish */
+@media (max-width: 767px) {
+  .legal h2 {
+    font-size: 1.25rem;
+    margin-top: 2.25rem;
+  }
+}
+
+/* Avoid the grey flash when tapping links on iOS/Android */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Native sideways swipe areas shouldn't also bounce the page */
+.snap-x {
+  touch-action: pan-x pan-y;
+}

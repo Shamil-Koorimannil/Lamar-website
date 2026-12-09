@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { SplitReveal } from './Reveal';
 
 // Import Lamar premium products
 import washBasin1 from '../assets/products/wash-basin-1.webp';
@@ -33,34 +34,32 @@ const ProductGrid = () => {
   ];
 
   return (
-    <section id="collections" className="py-24 bg-bg-light px-4 md:px-8">
+    <section id="collections" className="py-20 md:py-24 bg-bg-light px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         
-        <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-center mb-10 md:mb-16 gap-6">
           <div className="text-center md:text-left">
-            <h2 className="text-4xl md:text-6xl font-syne font-black text-text-dark mb-2 tracking-tight uppercase">
-              OUR PREMIUM COLLECTIONS
-            </h2>
-            <p className="text-lg text-text-dark/70 font-sans tracking-wide">
+            <SplitReveal text="Our Premium Collections" className="text-[2rem] leading-[1.05] sm:text-4xl md:text-6xl font-syne font-black text-text-dark mb-3 tracking-tight uppercase" />
+            <p className="text-base md:text-lg text-text-dark/70 font-sans tracking-wide">
               From fine vitrified tiles to luxury sanitaryware and wellness fittings.
             </p>
           </div>
         </div>
 
         {/* Multi-column grid optimized for smaller frames and high visual focus */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-x-4 gap-y-8 md:gap-8">
           {products.map((prod, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 4) * 0.05, duration: 0.5 }}
+              initial={{ opacity: 0, y: 40, clipPath: 'inset(20% 0% 0% 0% round 2rem)' }}
+              whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 0rem)' }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ delay: (i % 2) * 0.08 + (i % 4 > 1 ? 0.08 : 0), duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center cursor-pointer group relative"
             >
               {/* Image Frame Container - Curved frame with box-fit image and no padding */}
               <div 
-                className="w-full aspect-[4/5] rounded-[2rem] flex items-center justify-center relative overflow-hidden transition-all duration-500 mb-4 p-0 group-hover:-translate-y-1.5 group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.08)] bg-white border border-black/5"
+                className="w-full aspect-[4/5] rounded-3xl md:rounded-[2rem] flex items-center justify-center relative overflow-hidden transition-all duration-500 mb-3 md:mb-4 p-0 group-hover:-translate-y-1.5 group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.08)] bg-white border border-black/5"
               >
                 {/* Product Image - Box fit (object-cover) to fill the curved frame directly */}
                 <img loading="lazy" decoding="async"
@@ -71,12 +70,12 @@ const ProductGrid = () => {
               </div>
               
               {/* Product Category */}
-              <span className="text-xs uppercase tracking-wider font-semibold opacity-50 mb-1">
+              <span className="text-[11px] md:text-xs uppercase tracking-wider font-semibold text-black/50 mb-1">
                 {prod.category}
               </span>
               
               {/* Product Title */}
-              <h3 className="text-center font-syne font-bold text-text-dark text-base md:text-lg leading-tight px-1 group-hover:text-accent transition-colors duration-300">
+              <h3 className="text-center font-syne font-bold text-text-dark text-[15px] md:text-lg leading-tight px-1 group-hover:text-accent transition-colors duration-300">
                 {prod.name}
               </h3>
             </motion.div>

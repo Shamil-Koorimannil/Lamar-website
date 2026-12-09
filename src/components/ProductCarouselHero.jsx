@@ -1,8 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import lamarHeroImg from '../assets/products/lamar-img-1.webp';
+import lamarHeroImg2 from '../assets/products/lamar-img-2.webp';
+import showerImg from '../assets/products/shower-1.webp';
+import jacuzziImg from '../assets/products/jacuzzi-1.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +30,138 @@ const detectFrameBase = () => {
     img.src = '/hero/avif/frame-001.avif';
   });
   return formatPromise;
+};
+
+
+// Phones get a light, self-playing hero instead of the 192-frame scroll sequence:
+// slow zooming cross-fade slideshow + animated headline.
+const SLIDES = [
+  { src: lamarHeroImg, label: 'Porcelain & Slabs' },
+  { src: lamarHeroImg2, label: 'Tiles & Living' },
+  { src: showerImg, label: 'Showers & Bath' },
+  { src: jacuzziImg, label: 'Jacuzzis & Wellness' },
+];
+
+const MobileHero = () => {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % SLIDES.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+
+  const lines = ['Premium', 'Tiles &', 'Sanitary', 'Ware'];
+
+  return (
+    <section className="relative w-full h-[100svh] min-h-[560px] bg-black overflow-hidden flex items-end">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={idx}
+          className="absolute inset-0 z-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.2, ease: 'easeInOut' }}
+        >
+          <motion.img
+            src={SLIDES[idx].src}
+            alt={idx === 0 ? 'Lamar Home Gallery tile and sanitary ware showroom in Perinthalmanna' : ''}
+            className="w-full h-full object-cover"
+            fetchPriority={idx === 0 ? 'high' : 'auto'}
+            initial={{ scale: 1.25, x: idx % 2 ? '4%' : '-4%' }}
+            animate={{ scale: 1.05, x: '0%' }}
+            transition={{ duration: 6, ease: 'linear' }}
+          />
+        </motion.div>
+      </AnimatePresence>
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/60 via-black/30 to-black/95" />
+
+      <div className="relative z-10 w-full px-6 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="text-[11px] uppercase tracking-[0.25em] font-bold text-accent mb-4"
+        >
+          Lamar Home Gallery · Perinthalmanna
+        </motion.p>
+
+        <h1 className="font-syne font-black text-white uppercase leading-[0.92] text-[clamp(2.75rem,13vw,4rem)] tracking-tight">
+          {lines.map((l, i) => (
+            <span key={l} className="block overflow-hidden">
+              {i > 0 && <span className="sr-only"> </span>}
+              <motion.span
+                className={`block ${i === 2 ? 'text-accent' : ''}`}
+                initial={{ y: '105%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.25 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {l}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-5 text-white/75 text-[15px] leading-relaxed max-w-sm"
+        >
+          Johnson tiles, wash basins, closets, showers, bath tubs and jacuzzis. Budget to luxury, under one roof.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="mt-7 flex items-center gap-4"
+        >
+          <a
+            href="#collections"
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById('collections');
+              if (window.__lenis) window.__lenis.scrollTo(el, { offset: -70 });
+              else el?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-7 py-4 bg-accent text-white font-syne font-bold rounded-full shadow-lg active:scale-95 transition-transform"
+          >
+            Explore Collections <span aria-hidden="true">→</span>
+          </a>
+        </motion.div>
+
+        {/* Slide indicator */}
+        <div className="mt-8 flex items-center gap-3">
+          <div className="flex gap-1.5">
+            {SLIDES.map((sl, i) => (
+              <span key={sl.label} className="relative h-1 w-8 rounded-full bg-white/20 overflow-hidden">
+                {i === idx && (
+                  <motion.span
+                    className="absolute inset-0 bg-white origin-left"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 4.5, ease: 'linear' }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={idx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="text-xs uppercase tracking-widest text-white/60"
+            >
+              {SLIDES[idx].label}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 const ProductCarouselHero = () => {
@@ -203,69 +338,7 @@ const ProductCarouselHero = () => {
     };
   }, [isMobile]);
 
-  if (isMobile) {
-    return (
-      <section className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center px-6">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={lamarHeroImg}
-            alt="Lamar Home Gallery tile and sanitary ware showroom in Perinthalmanna"
-            className="w-full h-full object-cover opacity-50"
-            fetchpriority="high"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90"></div>
-        </div>
-
-        <div className="relative z-10 text-center space-y-6 max-w-md">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-xs uppercase tracking-[0.25em] font-semibold text-accent"
-          >
-            Lamar Home Gallery · Perinthalmanna
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl sm:text-5xl font-syne font-black text-white leading-tight uppercase"
-          >
-            Premium Tiles &amp; <br />
-            <span className="text-accent">Sanitary</span> Ware
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-white/70 text-sm sm:text-base leading-relaxed"
-          >
-            Johnson tiles, designer wash basins, closets, showers, bath tubs and jacuzzis, from budget to luxury, all under one roof.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="pt-4"
-          >
-            <a
-              href="#collections"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="inline-block px-8 py-4 bg-accent text-white font-syne font-bold rounded-full shadow-lg active:scale-95 transition-transform"
-            >
-              Explore Collections
-            </a>
-          </motion.div>
-        </div>
-      </section>
-    );
-  }
+  if (isMobile) return <MobileHero />;
 
   return (
     <section ref={containerRef} className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center">

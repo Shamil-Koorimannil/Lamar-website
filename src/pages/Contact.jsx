@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
 import { breadcrumb } from '../data/seo';
-import { Reveal } from '../components/Reveal';
+import { Reveal, SplitReveal } from '../components/Reveal';
 import { business, socials, whatsappLink, hoursSummary } from '../data/site';
 import { heroImages } from '../data/products';
 import { InstagramIcon, FacebookIcon, WhatsAppIcon, PhoneIcon } from '../components/SocialIcons';
@@ -41,8 +41,8 @@ const channels = [
 
 const Faq = ({ item, open, onToggle, id }) => (
   <div className="border-b border-black/10">
-    <button onClick={onToggle} aria-expanded={open} aria-controls={id} className="w-full flex items-center justify-between gap-6 py-6 text-left">
-      <span className="text-lg md:text-xl font-semibold">{item.q}</span>
+    <button onClick={onToggle} aria-expanded={open} aria-controls={id} className="w-full flex items-center justify-between gap-4 md:gap-6 py-5 md:py-6 text-left">
+      <span className="text-base md:text-xl font-semibold">{item.q}</span>
       <motion.span animate={{ rotate: open ? 45 : 0 }} className="text-3xl text-accent leading-none flex-shrink-0">+</motion.span>
     </button>
     <AnimatePresence initial={false}>
@@ -88,7 +88,7 @@ const Contact = () => {
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 
-  const input = 'w-full px-5 py-4 bg-white border border-black/10 rounded-2xl focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition text-black';
+  const input = 'w-full text-base px-5 py-4 bg-white border border-black/10 rounded-2xl focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition text-black';
 
   return (
     <main>
@@ -107,20 +107,20 @@ const Contact = () => {
         imageAlt="Luxury jacuzzi from Lamar Home Gallery"
       />
 
-      <section className="py-24 bg-bg-light text-black px-4">
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="pt-16 pb-12 md:py-24 bg-bg-light text-black px-5 md:px-4">
+        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {channels.map(({ label, value, href, Icon, hover, external }, i) => (
             <Reveal key={label} delay={i * 0.08}>
               <motion.a
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 whileHover={{ y: -6 }}
-                className={`h-full flex flex-col gap-6 p-8 rounded-3xl bg-white border border-black/10 ${hover} transition-colors shadow-sm`}
+                className={`h-full flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:gap-6 p-5 sm:p-8 rounded-3xl bg-white border border-black/10 ${hover} transition-colors shadow-sm`}
               >
-                <span className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center"><Icon size={22} /></span>
+                <span className="w-12 h-12 shrink-0 rounded-2xl bg-accent/10 text-accent flex items-center justify-center"><Icon size={22} /></span>
                 <span>
                   <span className="block text-xs uppercase tracking-widest text-black/50 mb-1">{label}</span>
-                  <span className="block text-lg font-bold">{value}</span>
+                  <span className="block text-base sm:text-lg font-bold break-words">{value}</span>
                 </span>
               </motion.a>
             </Reveal>
@@ -128,11 +128,11 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="pb-24 bg-bg-light text-black px-4">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+      <section className="pb-20 md:pb-24 bg-bg-light text-black px-5 md:px-4">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 md:gap-12">
           <Reveal>
-            <div className="p-8 md:p-12 rounded-[2.5rem] bg-black text-white h-full">
-              <h2 className="text-3xl md:text-4xl font-syne font-black uppercase mb-3">Send an enquiry</h2>
+            <div className="p-6 sm:p-8 md:p-12 rounded-3xl md:rounded-[2.5rem] bg-black text-white h-full">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-syne font-black uppercase mb-3">Send an enquiry</h2>
               <p className="text-white/60 mb-8">Your message opens in WhatsApp, ready to send to our showroom team.</p>
               <AnimatePresence mode="wait">
                 {sent ? (
@@ -171,7 +171,7 @@ const Contact = () => {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="relative h-full min-h-[480px] rounded-[2.5rem] overflow-hidden border border-black/10">
+            <div className="relative h-full min-h-[340px] md:min-h-[480px] rounded-3xl md:rounded-[2.5rem] overflow-hidden border border-black/10">
               <iframe
                 title="Map showing Lamar Home Gallery, Tirurkad, Perinthalmanna"
                 src={business.mapsEmbedUrl}
@@ -185,11 +185,9 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-bg-light text-black px-4 border-t border-black/5">
+      <section className="py-20 md:py-32 bg-bg-light text-black px-5 md:px-4 border-t border-black/5">
         <div className="max-w-4xl mx-auto">
-          <Reveal>
-            <h2 className="text-4xl md:text-6xl font-syne font-black uppercase mb-12">FAQs</h2>
-          </Reveal>
+          <SplitReveal text="Frequently Asked" className="text-[2.1rem] sm:text-4xl md:text-6xl font-syne font-black uppercase mb-8 md:mb-12 leading-none" />
           {faqs.map((f, i) => (
             <Faq key={f.q} id={`faq-${i}`} item={f} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? -1 : i)} />
           ))}

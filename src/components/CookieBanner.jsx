@@ -28,14 +28,14 @@ const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 50, opacity: 0 }}
           transition={{ type: 'spring', damping: 20 }}
-          className="fixed bottom-24 left-4 md:bottom-6 md:left-6 z-[90] bg-bg/95 backdrop-blur-md border border-white/10 rounded-full pl-5 pr-3 py-2 flex items-center gap-4 w-fit max-w-[calc(100%-2rem)] sm:max-w-sm md:max-w-md shadow-2xl"
+          className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-4 right-4 md:right-auto md:bottom-6 md:left-6 z-[90] bg-bg/95 backdrop-blur-md border border-white/10 rounded-full pl-5 pr-3 py-2 flex items-center gap-4 w-fit max-w-[calc(100%-2rem)] sm:max-w-sm md:max-w-md shadow-2xl"
         >
           <p className="text-text-light text-xs font-semibold leading-none flex-1 truncate">
-            We use cookies. <Link to="/privacy" className="underline text-accent">Learn more</Link>
+            We use cookies. <Link to="/privacy" className="underline text-accent inline-block py-3 -my-3">Learn more</Link>
           </p>
           <button 
             onClick={acceptCookies}
-            className="px-4 py-1.5 bg-accent text-bg font-bold rounded-full text-xs hover:scale-105 transition-transform flex-shrink-0"
+            className="px-5 py-3 bg-accent text-bg font-bold rounded-full text-xs hover:scale-105 transition-transform flex-shrink-0"
           >
             Okay
           </button>

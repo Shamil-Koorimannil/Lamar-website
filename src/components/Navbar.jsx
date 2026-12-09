@@ -60,9 +60,18 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome, pathname]);
 
+  // Freeze page scrolling behind the open mobile menu.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    window.__lenis?.stop();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.__lenis?.start();
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   const textColor = isOverLightSection ? 'text-black' : 'text-white';
-  const mobileBg = isOverLightSection ? 'bg-white/95 border-black/10' : 'bg-black/95 border-white/10';
 
   const linkClass = ({ isActive }) =>
     `relative font-medium text-sm transition-colors hover:text-accent ${textColor} ${isActive ? 'after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:bg-accent after:rounded-full' : ''}`;
@@ -109,47 +118,71 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile FAB navigation */}
-      <div className="md:hidden fixed bottom-6 right-6 z-[101]">
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 20 }}
-              style={{ originX: 1, originY: 1 }}
-              className={`absolute bottom-20 right-0 mb-4 ${mobileBg} backdrop-blur-xl border rounded-3xl p-6 shadow-2xl flex flex-col space-y-5 min-w-[230px]`}
-            >
+      {/* Mobile: full-screen menu opened from the floating button */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            key="mobile-menu"
+            className="md:hidden fixed inset-0 z-[100] bg-black text-white flex flex-col overflow-y-auto"
+            initial={{ clipPath: 'circle(0% at calc(100% - 3.5rem) calc(100% - 3.5rem))' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 3.5rem) calc(100% - 3.5rem))' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 3.5rem) calc(100% - 3.5rem))' }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-accent/30 blur-[100px] pointer-events-none" aria-hidden="true" />
+            <div className="px-6 pt-6">
+              <img src={logoWhite} alt="Lamar Home Gallery logo" width="160" height="90" className="h-12 w-auto" />
+            </div>
+            <nav aria-label="Mobile navigation" className="flex-1 flex flex-col justify-center px-6 py-10">
               {navLinks.map((l, i) => (
-                <motion.div key={l.to} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
-                  <NavLink
-                    to={l.to}
-                    end={l.to === '/'}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={({ isActive }) => `text-2xl font-syne font-bold transition-colors ${isActive ? 'text-accent' : isOverLightSection ? 'text-black' : 'text-white'}`}
+                <div key={l.to} className="overflow-hidden border-b border-white/10">
+                  <motion.div
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    exit={{ y: '100%' }}
+                    transition={{ delay: 0.2 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {l.label}
-                  </NavLink>
-                </motion.div>
+                    <NavLink
+                      to={l.to}
+                      end={l.to === '/'}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between py-4 text-4xl font-syne font-black uppercase tracking-tight ${isActive ? 'text-accent' : 'text-white'}`
+                      }
+                    >
+                      {l.label}
+                      <span className="text-sm font-bold text-white/30">0{i + 1}</span>
+                    </NavLink>
+                  </motion.div>
+                </div>
               ))}
-              <div className={`pt-5 border-t ${isOverLightSection ? 'border-black/10' : 'border-white/10'}`}>
-                <SocialIcons size={22} className="gap-6" linkClassName={`${isOverLightSection ? 'text-black' : 'text-white'} hover:text-accent`} />
-              </div>
+            </nav>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+              className="px-6 pb-[calc(7rem+env(safe-area-inset-bottom))] space-y-5"
+            >
+              <a href={business.phoneHref} className="flex items-center gap-3 text-lg font-semibold">
+                <PhoneIcon size={18} /> {business.phoneDisplay}
+              </a>
+              <p className="text-sm text-white/50">Mon – Sat 9:00 AM – 7:30 PM · Sunday holiday</p>
+              <SocialIcons size={22} className="gap-6 pl-2" linkClassName="text-white hover:text-accent" />
             </motion.div>
-          )}
-        </AnimatePresence>
-
-        <button
-          onClick={() => setIsMobileMenuOpen((o) => !o)}
-          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isMobileMenuOpen}
-          className="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center shadow-xl transform transition-transform active:scale-95 hover:scale-105"
-        >
-          <motion.div animate={{ rotate: isMobileMenuOpen ? 45 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
-            <PlusIcon size={32} />
           </motion.div>
-        </button>
-      </div>
+        )}
+      </AnimatePresence>
+
+      <button
+        onClick={() => setIsMobileMenuOpen((o) => !o)}
+        aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={isMobileMenuOpen}
+        className="md:hidden fixed right-5 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-[101] w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(10,130,195,0.5)] active:scale-95 transition-transform"
+      >
+        <motion.div animate={{ rotate: isMobileMenuOpen ? 135 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
+          <PlusIcon size={32} />
+        </motion.div>
+      </button>
     </>
   );
 };

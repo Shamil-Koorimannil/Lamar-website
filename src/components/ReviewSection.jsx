@@ -46,7 +46,7 @@ const ReviewSection = () => {
   return (
     <section
       id="reviews"
-      className="relative w-full py-28 md:py-32 bg-[var(--color-bg-light)] text-[var(--color-text-dark)] overflow-hidden"
+      className="relative w-full py-20 md:py-32 bg-[var(--color-bg-light)] text-[var(--color-text-dark)] overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -54,7 +54,7 @@ const ReviewSection = () => {
         <span className="text-[20vw] font-black leading-none whitespace-nowrap uppercase tracking-tighter">Reviews</span>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-5xl">
+      <div className="container mx-auto px-5 md:px-6 relative z-10 w-full max-w-5xl">
         <div className="flex flex-col items-center mb-14 text-center">
           <motion.a
             href={business.reviewUrl}
@@ -63,7 +63,7 @@ const ReviewSection = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-black/10 bg-white shadow-sm mb-8 hover:shadow-md transition-shadow"
+            className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-5 py-2.5 rounded-full border border-black/10 bg-white shadow-sm mb-8 hover:shadow-md transition-shadow"
           >
             <GoogleG />
             <span className="text-2xl font-black"><CountUp to={business.rating.value} decimals={1} /></span>
@@ -89,13 +89,13 @@ const ReviewSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-4xl md:text-6xl font-black tracking-tight font-syne"
+            className="text-[2rem] leading-[1.05] sm:text-4xl md:text-6xl font-black tracking-tight font-syne"
           >
             What Our Customers Say
           </motion.h2>
         </div>
 
-        <div className="relative min-h-[420px] md:min-h-[320px] w-full flex items-center justify-center">
+        <div className="relative min-h-[400px] sm:min-h-[340px] md:min-h-[320px] w-full flex items-center justify-center">
           <AnimatePresence initial={false} custom={direction} mode="wait">
             <motion.figure
               key={review.id}
@@ -120,7 +120,7 @@ const ReviewSection = () => {
                   <Star key={i} className="w-5 h-5 fill-[var(--color-star)] text-[var(--color-star)]" />
                 ))}
               </div>
-              <blockquote className="text-xl md:text-3xl font-syne leading-snug font-medium mb-8 max-w-4xl">
+              <blockquote className="text-lg sm:text-xl md:text-3xl font-syne leading-snug font-medium mb-8 max-w-4xl">
                 “{review.text}”
               </blockquote>
               <figcaption className="flex items-center gap-4">
@@ -136,11 +136,11 @@ const ReviewSection = () => {
           </AnimatePresence>
         </div>
 
-        <div className="flex justify-center items-center gap-8 mt-10">
+        <div className="flex justify-center items-center gap-6 md:gap-8 mt-8 md:mt-10">
           <button onClick={prevReview} aria-label="Previous review" className="w-14 h-14 rounded-full border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all duration-300 group">
             <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 transition-transform" />
           </button>
-          <div className="flex gap-3">
+          <div className="flex gap-1">
             {reviews.map((r, idx) => (
               <button
                 key={r.id}
@@ -149,8 +149,10 @@ const ReviewSection = () => {
                   setDirection(idx > currentIndex ? 1 : -1);
                   setCurrentIndex(idx);
                 }}
-                className={`h-3 rounded-full transition-all duration-300 ${idx === currentIndex ? 'bg-[var(--color-accent)] w-8' : 'w-3 bg-black opacity-20 hover:opacity-50'}`}
-              />
+                className="group p-4 -m-2.5 flex items-center"
+              >
+                <span className={`block h-3 rounded-full transition-all duration-300 ${idx === currentIndex ? 'bg-[var(--color-accent)] w-8' : 'w-3 bg-black opacity-20 group-hover:opacity-50'}`} />
+              </button>
             ))}
           </div>
           <button onClick={nextReview} aria-label="Next review" className="w-14 h-14 rounded-full border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all duration-300 group">
@@ -159,7 +161,7 @@ const ReviewSection = () => {
         </div>
 
         {/* Highlights from the Google review summary */}
-        <div className="mt-16 flex flex-wrap justify-center gap-3">
+        <div className="mt-12 md:mt-16 flex flex-wrap justify-center gap-2 md:gap-3">
           {reviewHighlights.map((h, i) => (
             <motion.span
               key={h}
@@ -167,24 +169,24 @@ const ReviewSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="px-4 py-2 rounded-full bg-black/[0.04] border border-black/5 text-sm text-black/70"
+              className="px-4 py-2 rounded-full bg-black/[0.04] border border-black/5 text-[13px] md:text-sm text-black/70 text-center"
             >
               “{h}”
             </motion.span>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4">
-          <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-semibold text-sm hover:bg-[var(--color-accent)] transition-colors">
+        <div className="mt-12 md:mt-14 grid grid-cols-2 sm:flex sm:flex-wrap justify-center items-center gap-3 md:gap-4">
+          <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer" className="col-span-2 inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-full bg-black text-white font-semibold text-sm hover:bg-[var(--color-accent)] transition-colors">
             <GoogleG /> Read all reviews on Google
           </a>
-          <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/15 font-semibold text-sm hover:border-[#E1306C] hover:text-[#E1306C] transition-colors">
+          <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center gap-2 px-5 py-3.5 rounded-full border border-black/15 font-semibold text-sm hover:border-[#E1306C] hover:text-[#E1306C] transition-colors">
             <InstagramIcon size={18} /> Instagram
           </a>
-          <a href={socials.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/15 font-semibold text-sm hover:border-[#1877F2] hover:text-[#1877F2] transition-colors">
+          <a href={socials.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center gap-2 px-5 py-3.5 rounded-full border border-black/15 font-semibold text-sm hover:border-[#1877F2] hover:text-[#1877F2] transition-colors">
             <FacebookIcon size={18} /> Facebook
           </a>
-          <a href={socials.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/15 font-semibold text-sm hover:border-[#25D366] hover:text-[#25D366] transition-colors">
+          <a href={socials.whatsapp} target="_blank" rel="noopener noreferrer" className="col-span-2 sm:col-span-1 inline-flex justify-center items-center gap-2 px-5 py-3.5 rounded-full border border-black/15 font-semibold text-sm hover:border-[#25D366] hover:text-[#25D366] transition-colors">
             <WhatsAppIcon size={18} /> WhatsApp
           </a>
         </div>

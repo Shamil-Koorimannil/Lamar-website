@@ -56,7 +56,7 @@ const ShopsGallery = () => {
   const activeShop = shops[activeIndex];
 
   return (
-    <section id="showrooms" className="py-24 bg-bg text-text-light px-4 relative overflow-hidden">
+    <section id="showrooms" className="py-20 md:py-24 bg-bg text-text-light px-4 relative overflow-hidden">
       {/* Decorative background blurs */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-accent/15 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-star/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -77,7 +77,7 @@ const ShopsGallery = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-syne font-black tracking-tight uppercase"
+              className="text-[2rem] leading-[1.05] sm:text-4xl md:text-6xl font-syne font-black tracking-tight uppercase"
             >
               Experience our <br /><span className="text-accent">Showrooms.</span>
             </motion.h2>
@@ -96,7 +96,7 @@ const ShopsGallery = () => {
         {/* Main Interactive Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
           {/* Left: Active Shop Image */}
-          <div className="lg:col-span-7 relative h-[350px] md:h-[500px] rounded-[2.5rem] overflow-hidden group shadow-2xl">
+          <div className="lg:col-span-7 relative h-[350px] md:h-[500px] rounded-3xl md:rounded-[2.5rem] overflow-hidden group shadow-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeShop.id}
@@ -126,7 +126,7 @@ const ShopsGallery = () => {
           </div>
 
           {/* Right: Active Shop Details */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-bg-light text-text-dark rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-xl">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-bg-light text-text-dark rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 relative overflow-hidden shadow-xl">
             {/* Soft decorative background asset */}
             <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-accent/20 rounded-full blur-[50px] pointer-events-none" />
 
@@ -146,7 +146,7 @@ const ShopsGallery = () => {
                   <h3 className="text-3xl md:text-4xl font-syne font-black text-text-dark mb-4 leading-tight">
                     {activeShop.name}
                   </h3>
-                  <p className="text-lg text-text-dark/80 italic mb-6 leading-relaxed">
+                  <p className="text-base md:text-lg text-text-dark/80 italic mb-6 leading-relaxed">
                     "{activeShop.tagline}"
                   </p>
                   
@@ -221,7 +221,7 @@ const ShopsGallery = () => {
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${isActive ? 'from-bg/95 via-bg/75' : 'from-black/90 via-black/40'} transition-all`} />
                 <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col justify-end">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-accent mb-0.5">
+                  <span className="text-[11px] uppercase font-bold tracking-wider text-accent mb-0.5">
                     {shop.city}
                   </span>
                   <span className="text-xs font-bold leading-tight line-clamp-1">
